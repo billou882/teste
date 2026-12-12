@@ -6,10 +6,11 @@
   <link href="déco.css" rel="stylesheet" />
 </head>
 <body>
-  <center>
-  <audio controls>
-  <source src="Boris Vian - Le Déserteur.mp3" type="audio/mpeg">
-</center>
+ <center>
+    <audio id="mon-audio" controls>
+      <source src="Boris Vian - Le Déserteur.mp3" type="audio/mpeg">
+    </audio>
+  </center>
 </audio>
   
 <h1>Le Déserteur</h1>
@@ -95,6 +96,99 @@ Refusez de part<span class="rime1">ir</span>
 <li> Blouse du dentiste (1958)
 
 <li> Je voudrais pas crever (1962)
- </ol>
+
+ </ol> 
+  <!-- === DÉBUT DE L'AJOUT VIDÉO + RÉGLAGES === -->
+<style>
+  /* ICI : Tu pourras modifier les chiffres définitifs une fois tes tests terminés */
+  #video-instrument {
+    display: none;           /* Cachée au départ */
+    position: fixed;         /* Reste fixée à l'écran */
+    top: 20%;                /* Position verticale (Haut/Bas) */
+    left: 70%;               /* Position horizontale (Gauche/Droite) */
+    width: 200px;            /* Taille de la vidéo */
+    opacity: 0.9;            /* Transparence (de 0.1 à 1) */
+    z-index: 1000;           /* Passe au-dessus du texte (-1 pour passer derrière) */
+    pointer-events: none;    /* Permet de cliquer à travers la vidéo */
+  }
+
+  /* Style du petit panneau de réglage temporaire */
+  #panneau-reglage {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-family: sans-serif;
+    font-size: 13px;
+    z-index: 9999;
+    width: 220px;
+  }
+  #panneau-reglage label { display: block; margin-top: 6px; }
+  #panneau-reglage input { width: 100%; }
+</style>
+
+<!-- La vidéo d'animation -->
+<video id="video-instrument" loop muted playsinline>
+  <source src="mon-instrument.mp4" type="video/mp4">
+</video>
+
+<!-- Le panneau pour tester les positions en direct (à supprimer quand tu as fini) -->
+<div id="panneau-reglage">
+  <strong>Réglage Position Vidéo</strong>
+  <label>Haut / Bas (top) : <span id="val-top">20</span>%</label>
+  <input type="range" id="reg-top" min="0" max="90" value="20">
+
+  <label>Gauche / Droite (left) : <span id="val-left">70</span>%</label>
+  <input type="range" id="reg-left" min="0" max="90" value="70">
+
+  <label>Taille (width) : <span id="val-width">200</span>px</label>
+  <input type="range" id="reg-width" min="50" max="600" value="200">
+</div>
+
+<script>
+  const audio = document.getElementById('mon-audio');
+  const video = document.getElementById('video-instrument');
+
+  // 1. Quand l'audio démarre -> la vidéo apparaît et se lance
+  audio.addEventListener('play', () => {
+    video.style.display = 'block';
+    video.play();
+  });
+
+  // 2. Quand l'audio est mis en pause ou s'arrête -> la vidéo disparaît
+  audio.addEventListener('pause', () => {
+    video.pause();
+    video.style.display = 'none';
+  });
+
+  audio.addEventListener('ended', () => {
+    video.pause();
+    video.style.display = 'none';
+  });
+
+  // 3. Réglages en direct via les curseurs
+  const regTop = document.getElementById('reg-top');
+  const regLeft = document.getElementById('reg-left');
+  const regWidth = document.getElementById('reg-width');
+
+  regTop.addEventListener('input', (e) => {
+    video.style.top = e.target.value + '%';
+    document.getElementById('val-top').textContent = e.target.value;
+  });
+
+  regLeft.addEventListener('input', (e) => {
+    video.style.left = e.target.value + '%';
+    document.getElementById('val-left').textContent = e.target.value;
+  });
+
+  regWidth.addEventListener('input', (e) => {
+    video.style.width = e.target.value + 'px';
+    document.getElementById('val-width').textContent = e.target.value;
+  });
+</script>
+<!-- === FIN DE L'AJOUT === -->
 </body>
 </html>
