@@ -1,0 +1,19 @@
+/* Ficher CSS */
+/* Décoration du Poème Le Déserteur */
+h1 { 				/* décoration de la balise h1 */
+color : #991F1F ; 		/* Plus de détails sur https://htmlcolorcodes.com/fr/ */
+}
+h2 { 				/* décoration de la balise h2 */
+color : #FF0000. ; 		/* A compléter à l’aide de https://htmlcolorcodes.com/fr/ */
+}
+h3 { 				/* décoration de la balise h3 */
+color : #FF0000 ; 		/* A compléter à l’aide de https://htmlcolorcodes.com/fr/ */
+}
+p { 				/* décoration de la balise p */
+background : #d6ae3b ;
+border : #FF0000 solid 1px 
+
+}
+.rime1 { 				/* décoration de la balise "rime" (ne pas oublier le point devant rime) */
+background : #3b63d6 ;	 /* A compléter */
+color : #000000 ; 		/* A compléter */
